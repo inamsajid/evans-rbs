@@ -53,7 +53,7 @@ nav a:hover{border-color:var(--g)}
 .slide h1,.slide h2{font-size:clamp(2.8rem,7vw,5.4rem);font-weight:800;max-width:11ch}
 .slide p.lead{margin-top:1.2rem;font-size:1.2rem;color:#D9DDD2;max-width:32em}
 .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
-.art{width:100%;height:auto;max-height:380px}
+.art{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:380px;object-fit:cover;border-radius:6px;border:3px solid rgba(136,192,56,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .ctrl{position:absolute;z-index:3;left:0;right:0;bottom:1.4rem;display:flex;align-items:center;gap:.8rem}
 .dots{display:flex;gap:.5rem}
 .dots button{width:38px;height:8px;border:0;border-radius:4px;background:rgba(255,255,255,.3);cursor:pointer;padding:0}
@@ -73,8 +73,12 @@ nav a:hover{border-color:var(--g)}
 .alt{background:var(--alt)}
 .head p{margin-top:1rem;color:var(--muted);max-width:40em}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
-.panel{background:var(--ink);color:#fff;border-radius:6px;padding:clamp(1.6rem,3vw,2.4rem);border-top:8px solid var(--g);position:relative;overflow:hidden}
+.panel{background:var(--ink);color:#fff;border-radius:6px;padding:clamp(1.6rem,3vw,2.4rem);border-top:8px solid var(--g);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .panel.b{border-top-color:#707070}
+.panel-media{margin:0 0 1.35rem;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.12);aspect-ratio:16/9;background:#1d1d1d}
+.panel-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.panel:hover .panel-media img{transform:scale(1.03)}
+.panel .actions{margin-top:auto;padding-top:1.5rem}
 .panel h3{font-size:2.3rem;font-weight:800}
 .panel p{margin-top:.7rem;color:#D3D8CB}
 .panel ul{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;gap:.6rem}
@@ -95,12 +99,18 @@ nav a:hover{border-color:var(--g)}
 .steps li::before{counter-increment:s;content:"0" counter(s);font:800 3.2rem/1 var(--head);color:var(--g)}
 .steps b{display:block;margin-top:.5rem;font:700 1.45rem/1.1 var(--head);text-transform:uppercase}
 .steps span{display:block;margin-top:.5rem;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem;padding:0;list-style:none}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;padding:0;list-style:none}
 .chips li{padding:.55rem 1.1rem;border-radius:999px;border:2px solid var(--g);font-weight:600;background:var(--card)}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:.8rem;margin-top:2.5rem}
-.gal div{border-radius:6px;display:flex;align-items:flex-end;padding:.8rem;color:#fff;font:700 1rem var(--head);letter-spacing:.1em;text-transform:uppercase;background:repeating-linear-gradient(135deg,#585858 0 18px,#4E4E4E 18px 36px)}
-.gal div:nth-child(1){grid-column:span 2;grid-row:span 2}.gal div:nth-child(4){grid-column:span 2}
-.gal div:nth-child(even){background:repeating-linear-gradient(135deg,#6C9A2D 0 18px,#5F8A26 18px 36px)}
+.areas{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--line)}
+.areas h3{font-size:1.75rem;font-weight:800}
+.areas-media{margin:0;border-radius:6px;overflow:hidden;border:1px solid var(--line);border-bottom:5px solid var(--g);aspect-ratio:16/9;background:var(--ink)}
+.areas-media img{display:block;width:100%;height:100%;object-fit:cover}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:.85rem;margin-top:2.5rem}
+.gal figure{position:relative;margin:0;border-radius:6px;overflow:hidden;background:var(--ink);display:flex;align-items:flex-end}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}.gal figure:nth-child(4),.gal figure:nth-child(5),.gal figure:nth-child(6){grid-column:span 2}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:relative;z-index:2;width:100%;padding:2.2rem .95rem .8rem;background:linear-gradient(to top,rgba(20,24,18,.86) 0%,rgba(20,24,18,.42) 60%,transparent 100%);color:#fff;font:700 1.05rem var(--head);letter-spacing:.1em;text-transform:uppercase}
 .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.5rem}
 .rev{margin:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.6rem;display:flex;flex-direction:column;gap:1rem}
 .stars{color:var(--gt);font-size:1.2rem;letter-spacing:.15em}
@@ -139,11 +149,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--g)}
   .menu-btn{display:inline-block}
   nav{position:absolute;left:0;right:0;top:100%;background:var(--logo-bg);display:none;border-bottom:3px solid var(--g)}
   nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}nav a{display:block;padding:.8rem 0}
-  .slide,.why,.contact{grid-template-columns:1fr}
-  .art{max-height:230px;order:-1}
+  .slide,.why,.contact,.areas{grid-template-columns:1fr}
+  .art{max-height:240px;order:-1}
   .panels,.info,.revs,.steps{grid-template-columns:1fr}
   .strip ul{grid-template-columns:repeat(2,1fr)}
-  .gal{grid-template-columns:repeat(2,1fr)}.gal div:nth-child(1),.gal div:nth-child(4){grid-column:span 2}.gal div:nth-child(1){grid-row:span 1}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:210px}.gal figure:nth-child(1),.gal figure:nth-child(4){grid-column:span 2}.gal figure:nth-child(1){grid-row:span 2}.gal figure:nth-child(5),.gal figure:nth-child(6){grid-column:span 1}
   .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
 }
 @media (max-width:720px){
@@ -152,8 +162,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--g)}
   .callbar .btn{justify-content:center;padding:.7rem .4rem;font-size:1rem}
   body{padding-bottom:70px}
 }
-@media (max-width:520px){.fg{grid-template-columns:1fr}.logo img{width:170px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
+@media (max-width:520px){.fg{grid-template-columns:1fr}.logo img{width:170px}.gal{grid-template-columns:1fr;grid-auto-rows:210px}.gal figure:nth-child(1),.gal figure:nth-child(4){grid-column:span 1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide,.panel-media img,.gal img{transition:none}.panel:hover .panel-media img,.gal figure:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -178,19 +188,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--g)}
       <div><span class="eyebrow">Roofing, Birmingham</span><h1>Roofs done right, first time</h1>
         <p class="lead">Pitched and flat roof replacements by a family-run team with over 37 years’ experience.</p>
         <div class="actions"><a class="btn btn-g" href="#contact">Get a free quote</a><a class="btn btn-o" href="#services">Roofing services</a></div></div>
-      <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Illustration of a pitched tiled roof"><rect x="70" y="150" width="260" height="125" fill="#3C3C3C"/><rect x="100" y="185" width="46" height="54" fill="#707070"/><rect x="254" y="185" width="46" height="54" fill="#707070"/><rect x="262" y="55" width="36" height="70" fill="#88C038"/><path d="M30 150 200 40 370 150Z" fill="#585858"/><path d="M64 128H336M98 106H302M132 84H268M166 62H234" stroke="#707070" stroke-width="3"/><rect y="275" width="400" height="6" fill="#88C038"/></svg>
+      <img class="art" src="./assets/img/hero-roofing.jpg" width="1200" height="896" fetchpriority="high" alt="Newly replaced charcoal pitched tiled roof with dry ridge and lead chimney flashing on a Birmingham red-brick home">
     </article>
     <article class="slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
       <div><span class="eyebrow">Building, Birmingham</span><h2>New porches and home extensions</h2>
         <p class="lead">Domestic building projects, kept clean, quiet and on schedule, with your home treated with respect.</p>
         <div class="actions"><a class="btn btn-g" href="#contact">Get a free quote</a><a class="btn btn-o" href="#services">Building services</a></div></div>
-      <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Illustration of a house with a new porch"><rect x="50" y="125" width="210" height="150" fill="#3C3C3C"/><path d="M30 130 155 45 280 130Z" fill="#585858"/><rect x="85" y="170" width="44" height="46" fill="#707070"/><rect x="250" y="175" width="110" height="100" fill="#585858"/><path d="M238 180 305 125 372 180Z" fill="#88C038"/><rect x="288" y="212" width="34" height="63" fill="#2B2B2B"/><rect y="275" width="400" height="6" fill="#88C038"/></svg>
+      <img class="art" src="./assets/img/hero-building.jpg" width="1200" height="896" alt="Bespoke red-brick front porch with slate pitched roof and matching single-storey side home extension">
     </article>
     <article class="slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
       <div><span class="eyebrow">Free, no obligation</span><h2>Written quotes you can rely on</h2>
         <p class="lead">We take the time to understand your project in detail, which can cut waste and save you money.</p>
         <div class="actions"><a class="btn btn-g" href="tel:07743870728">Call Mark 0774 387 0728</a><a class="btn btn-o" href="tel:01216284115">Call Tracey</a></div></div>
-      <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Illustration of a written quotation"><rect x="105" y="25" width="190" height="250" rx="10" fill="#F8F8F8"/><rect x="127" y="50" width="100" height="14" rx="4" fill="#88C038"/><path d="M127 92H273M127 116H273M127 140H233M127 164H273M127 188H213" stroke="#C9CCC4" stroke-width="8" stroke-linecap="round"/><circle cx="250" cy="232" r="24" fill="#88C038"/><path d="m239 232 8 8 15-17" stroke="#1F2A0C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img class="art" src="./assets/img/hero-quote.jpg" width="1200" height="896" alt="House extension architectural plans with slate and clay roof tile samples, tape measure and written quotation clipboard">
     </article>
   </div>
   <div class="ctrl"><div class="wrap" style="display:flex;align-items:center;gap:.8rem">
@@ -212,11 +222,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--g)}
 <section class="section" id="services"><div class="wrap">
   <div class="head"><span class="eyebrow">What we do</span><h2>Roofing and building services</h2><p>Residential roofing and building across Birmingham and surrounding areas, all carried out by our own experienced and fully trained team.</p></div>
   <div class="panels">
-    <article class="panel"><h3>Roofing</h3><p>Replacing and renewing roofs on family homes.</p><ul>
+    <article class="panel"><figure class="panel-media"><img src="./assets/img/service-roofing.jpg" width="1200" height="675" loading="lazy" alt="Pitched tiled main roof above a newly laid charcoal GRP flat roof with skylight and lead flashing"></figure><h3>Roofing</h3><p>Replacing and renewing roofs on family homes.</p><ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pitched roof replacement</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Flat roof replacement</li></ul>
       <div class="actions"><a class="btn btn-g" href="#contact">Quote for a roof</a></div></article>
-    <article class="panel b"><h3>Building</h3><p>Domestic building projects, from small to large.</p><ul>
+    <article class="panel b"><figure class="panel-media"><img src="./assets/img/service-building.jpg" width="1280" height="720" loading="lazy" alt="Single-storey red-brick rear extension with roof windows, bi-fold doors, and matching brick side porch"></figure><h3>Building</h3><p>Domestic building projects, from small to large.</p><ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>New porches</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Home extensions</li></ul>
       <div class="actions"><a class="btn btn-g" href="#contact">Quote for building</a></div></article>
@@ -240,14 +250,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--g)}
     <li><b>Tell us your plans</b><span>We get to know you and your requirements in detail, and suggest where our experience can improve on your ideas.</span></li>
     <li><b>Get it in writing</b><span>You receive a free, no obligation written quotation.</span></li>
   </ol>
-  <h3 style="margin-top:3rem;font-size:1.6rem;font-weight:800">Areas we cover</h3>
-  <ul class="chips"><li>Birmingham</li><li>West Bromwich</li><li>Oldbury</li><li>Halesowen</li><li>Solihull</li><li>Bromsgrove</li><li>Redditch</li></ul>
+  <div class="areas">
+    <div>
+      <h3>Areas we cover</h3>
+      <p class="note" style="margin-top:.5rem">Serving homeowners across Birmingham and surrounding West Midlands towns.</p>
+      <ul class="chips"><li>Birmingham</li><li>West Bromwich</li><li>Oldbury</li><li>Halesowen</li><li>Solihull</li><li>Bromsgrove</li><li>Redditch</li></ul>
+    </div>
+    <figure class="areas-media"><img src="./assets/img/areas-birmingham.jpg" width="1280" height="720" loading="lazy" alt="Residential street of red-brick Birmingham homes with pitched clay and charcoal tiled roofs"></figure>
+  </div>
 </div></section>
 
 <section class="section alt" id="gallery"><div class="wrap">
   <div class="head"><span class="eyebrow">Our work</span><h2>Project gallery</h2></div>
-  <div class="gal"><div>Roof replacement</div><div>New porch</div><div>Flat roof</div><div>Home extension</div><div>Pitched roof</div><div>Porch build</div></div>
-  <p class="note">Placeholder tiles. Replace them with real project photos before the site goes live.</p>
+  <div class="gal">
+    <figure><img src="./assets/img/gallery-roof-replacement.jpg" width="940" height="705" loading="lazy" alt="Full pitched charcoal tiled roof replacement with white fascias and lead chimney flashing"><figcaption>Roof replacement</figcaption></figure>
+    <figure><img src="./assets/img/gallery-new-porch.jpg" width="1000" height="747" loading="lazy" alt="New red-brick front porch with oak gable detail, clay roof tiles and composite door"><figcaption>New porch</figcaption></figure>
+    <figure><img src="./assets/img/gallery-flat-roof.jpg" width="900" height="560" loading="lazy" alt="Seamless charcoal GRP fibreglass flat roof with roof lantern skylight and black guttering"><figcaption>Flat roof</figcaption></figure>
+    <figure><img src="./assets/img/gallery-home-extension.jpg" width="1000" height="500" loading="lazy" alt="Single-storey brick rear home extension with roof windows, open bi-fold doors and side porch"><figcaption>Home extension</figcaption></figure>
+    <figure><img src="./assets/img/gallery-pitched-roof.jpg" width="1000" height="500" loading="lazy" alt="Traditional pitched clay and slate roofs with dry ridge capping and brick chimneys"><figcaption>Pitched roof</figcaption></figure>
+    <figure><img src="./assets/img/gallery-porch-build.jpg" width="1000" height="500" loading="lazy" alt="Enclosed brick porch build with slate tiled roof and anthracite composite entrance door"><figcaption>Porch build</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="section" id="reviews"><div class="wrap">
